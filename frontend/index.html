@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocTransform Engine</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Crimson+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="grain-overlay"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-mark"></div>
+                <h1 class="title">DocTransform<span class="title-accent">Engine</span></h1>
+            </div>
+            <p class="subtitle">Academic Paper Transformation Pipeline</p>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M7 18V15M12 18V12M17 18V9M7 10L12 5L17 10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 20H21" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 class="upload-title">Drop Research Paper</h2>
+                <p class="upload-description">PDF documents only • Academic papers • Max 50MB</p>
+                <input type="file" id="fileInput" accept=".pdf" hidden>
+                <button class="upload-btn" id="selectFileBtn">Select File</button>
+            </div>
+
+            <div class="file-info hidden" id="fileInfo">
+                <div class="file-card">
+                    <div class="file-icon">📄</div>
+                    <div class="file-details">
+                        <p class="file-name" id="fileName"></p>
+                        <p class="file-size" id="fileSize"></p>
+                    </div>
+                    <button class="remove-btn" id="removeFileBtn">×</button>
+                </div>
+            </div>
+
+            <div class="transformation-panel hidden" id="transformPanel">
+                <h3 class="panel-title">Transformation Rules</h3>
+                
+                <div class="rule-grid">
+                    <div class="rule-card">
+                        <div class="rule-header">
+                            <div class="rule-icon">🖼️</div>
+                            <h4 class="rule-name">Images</h4>
+                        </div>
+                        <p class="rule-description">Remove all images, figures, diagrams, and charts. Leave blank spaces.</p>
+                        <div class="rule-status active">Active</div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-header">
+                            <div class="rule-icon">📊</div>
+                            <h4 class="rule-name">Tables</h4>
+                        </div>
+                        <p class="rule-description">Convert tables to structured paragraphs preserving all data.</p>
+                        <div class="rule-status active">Active</div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-header">
+                            <div class="rule-icon">∑</div>
+                            <h4 class="rule-name">Equations</h4>
+                        </div>
+                        <p class="rule-description">Convert mathematical equations to natural language text.</p>
+                        <div class="rule-status active">Active</div>
+                    </div>
+
+                    <div class="rule-card">
+                        <div class="rule-header">
+                            <div class="rule-icon">📝</div>
+                            <h4 class="rule-name">Content</h4>
+                        </div>
+                        <p class="rule-description">Preserve all text, headings, citations, and references exactly.</p>
+                        <div class="rule-status active">Active</div>
+                    </div>
+                </div>
+
+                <button class="process-btn" id="processBtn">
+                    <span class="btn-text">Begin Transformation</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+
+            <div class="processing-panel hidden" id="processingPanel">
+                <div class="processing-animation">
+                    <div class="spinner"></div>
+                </div>
+                <h3 class="processing-title">Processing Document</h3>
+                <p class="processing-stage" id="processingStage">Analyzing PDF structure...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="results-panel hidden" id="resultsPanel">
+                <div class="results-header">
+                    <h3 class="results-title">Transformation Complete</h3>
+                    <button class="new-transform-btn" id="newTransformBtn">New Document</button>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h4 class="result-label">Images Removed</h4>
+                        <p class="result-value" id="imagesCount">—</p>
+                    </div>
+                    <div class="result-card">
+                        <h4 class="result-label">Tables Converted</h4>
+                        <p class="result-value" id="tablesCount">—</p>
+                    </div>
+                    <div class="result-card">
+                        <h4 class="result-label">Equations Processed</h4>
+                        <p class="result-value" id="equationsCount">—</p>
+                    </div>
+                    <div class="result-card">
+                        <h4 class="result-label">Processing Time</h4>
+                        <p class="result-value" id="processingTime">—</p>
+                    </div>
+                </div>
+
+                <div class="download-section">
+                    <button class="download-btn" id="downloadBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7 10L12 15L17 10" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Download Transformed Document</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="error-panel hidden" id="errorPanel">
+                <div class="error-icon">⚠</div>
+                <h3 class="error-title">Transformation Failed</h3>
+                <p class="error-message" id="errorMessage"></p>
+                <button class="retry-btn" id="retryBtn">Try Again</button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Strict content preservation • No summarization • Academic integrity maintained</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
